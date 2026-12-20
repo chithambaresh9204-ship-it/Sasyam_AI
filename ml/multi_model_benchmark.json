@@ -1,0 +1,40 @@
+{
+  "Random_Forest": {
+    "type": "Ensemble (Decision Trees)",
+    "classification": {
+      "accuracy": 0.992,
+      "f1_score": 0.9919,
+      "precision": 0.9921,
+      "recall": 0.992
+    },
+    "regression": {
+      "mae_mm": 0.2226,
+      "rmse_mm": 1.3021,
+      "r2_score": 0.9885
+    },
+    "status": "Production Ready"
+  },
+  "Gradient_Boosting": {
+    "type": "Boosting (Sequential Residual Minimization)",
+    "classification": {
+      "accuracy": 0.992,
+      "f1_score": 0.9919
+    },
+    "regression": {
+      "mae_mm": 0.1735,
+      "rmse_mm": 0.7941,
+      "r2_score": 0.9957
+    },
+    "status": "Production Ready (Best Regressor)"
+  },
+  "PyTorch_LSTM": {
+    "type": "Deep Learning (Stacked Recurrent Neural Network)",
+    "sequence_window_size": 4,
+    "regression": {
+      "mae_mm": 1.1556,
+      "rmse_mm": 3.1734,
+      "r2_score": 0.9314
+    },
+    "status": "Production Ready (Time-Series Sequence Evaluator)"
+  }
+}

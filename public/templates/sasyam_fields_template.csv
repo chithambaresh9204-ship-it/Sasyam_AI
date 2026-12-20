@@ -1,0 +1,5 @@
+name,crop_type,crop_stage,soil_type,area_acres,latitude,longitude,sensor_id
+Plot Alpha - Sugarcane,Sugarcane,Grand Growth,Clay Loam,4.5,16.8524,74.5815,SNS-F1-001
+Plot Beta - Cotton,Cotton,Flowering,Black Soil,3.2,16.8542,74.5830,SNS-F2-002
+Plot Gamma - Wheat,Wheat,Vegetative,Sandy Loam,2.8,16.8560,74.5845,SNS-F3-003
+Plot Delta - Tomato,Tomato,Fruiting,Loamy,1.5,16.8575,74.5860,SNS-F4-004

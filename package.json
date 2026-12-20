@@ -1,0 +1,45 @@
+{
+  "name": "sasyam-ai-telemetry-weather",
+  "version": "1.0.0",
+  "description": "Sasyam AI - Sensor Data Ingestion & Weather API Integration Backend & Dashboard",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently --names web,api \"next dev --turbo\" \"node scripts/ensure-irrigation-api.mjs\"",
+    "api": "node scripts/ensure-irrigation-api.mjs",
+    "build": "next build",
+    "start": "concurrently --names web,api \"next start\" \"node scripts/ensure-irrigation-api.mjs\"",
+    "lint": "next lint",
+    "test": "tsx tests/test-suite.ts",
+    "test:voice": "tsx tests/voice-disease-test.ts && node tests/voice-realtime-test.js",
+    "test:voice:python": "python -m unittest discover -s tests -p test_voice_transcription.py"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "clsx": "^2.1.1",
+    "concurrently": "^9.2.5",
+    "framer-motion": "^14.14.0",
+    "lucide-react": "^0.378.0",
+    "next": "^14.2.25",
+    "pg": "^8.23.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "sqlite3": "^6.0.1",
+    "tailwind-merge": "^2.3.0",
+    "web-push": "^4.0.0",
+    "ws": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/node": "^20.12.7",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^18.3.1",
+    "@types/react-dom": "^18.3.1",
+    "@types/sqlite3": "^3.1.11",
+    "@types/web-push": "^3.6.4",
+    "autoprefixer": "^10.4.19",
+    "postcss": "^8.4.38",
+    "tailwindcss": "^3.4.3",
+    "tsx": "^4.23.15",
+    "typescript": "^5.4.5"
+  }
+}

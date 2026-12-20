@@ -1,0 +1,107 @@
+{
+  "model_version": "1.2.0",
+  "training_samples": 1875,
+  "test_samples": 625,
+  "feature_names": [
+    "soil_moisture_pct",
+    "soil_temp_c",
+    "moisture_delta_6h",
+    "moisture_rolling_24h_mean",
+    "moisture_deficit_pct",
+    "available_water_fraction",
+    "ambient_temp_c",
+    "ambient_humidity_pct",
+    "wind_speed_kmh",
+    "et0_mm_day",
+    "forecast_rain_24h_mm",
+    "forecast_rain_48h_mm",
+    "forecast_rain_prob_pct",
+    "crop_kc",
+    "field_capacity_pct",
+    "wilting_point_pct",
+    "area_acres",
+    "hours_since_last_irrigation",
+    "hour_sin",
+    "hour_cos"
+  ],
+  "classes": [
+    "HOLD_OPTIMAL",
+    "IRRIGATE_FULL",
+    "REDUCE_DOSE",
+    "SKIP_RAIN"
+  ],
+  "metrics": {
+    "classification": {
+      "accuracy": 0.9952,
+      "f1_weighted": 0.9952,
+      "per_class": {
+        "HOLD_OPTIMAL": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 375.0
+        },
+        "IRRIGATE_FULL": {
+          "precision": 1.0,
+          "recall": 0.9774436090225563,
+          "f1-score": 0.9885931558935361,
+          "support": 133.0
+        },
+        "REDUCE_DOSE": {
+          "precision": 0.9787234042553191,
+          "recall": 1.0,
+          "f1-score": 0.989247311827957,
+          "support": 46.0
+        },
+        "SKIP_RAIN": {
+          "precision": 0.9726027397260274,
+          "recall": 1.0,
+          "f1-score": 0.9861111111111112,
+          "support": 71.0
+        },
+        "macro avg": {
+          "precision": 0.9878315359953366,
+          "recall": 0.9943609022556391,
+          "f1-score": 0.9909878947081511,
+          "support": 625.0
+        },
+        "weighted avg": {
+          "precision": 0.9953217137860682,
+          "recall": 0.9952,
+          "f1-score": 0.9952034479469044,
+          "support": 625.0
+        }
+      }
+    },
+    "regression": {
+      "mae_mm": 0.2219,
+      "rmse_mm": 1.4959,
+      "r2_score": 0.9847
+    }
+  },
+  "feature_importances": {
+    "available_water_fraction": 0.228,
+    "forecast_rain_24h_mm": 0.1988,
+    "forecast_rain_prob_pct": 0.1894,
+    "forecast_rain_48h_mm": 0.1861,
+    "moisture_deficit_pct": 0.0801,
+    "soil_moisture_pct": 0.0308,
+    "moisture_delta_6h": 0.023,
+    "hours_since_last_irrigation": 0.0212,
+    "moisture_rolling_24h_mean": 0.0113,
+    "area_acres": 0.0045,
+    "field_capacity_pct": 0.0042,
+    "wind_speed_kmh": 0.0038,
+    "wilting_point_pct": 0.0036,
+    "soil_temp_c": 0.0033,
+    "ambient_temp_c": 0.003,
+    "ambient_humidity_pct": 0.003,
+    "et0_mm_day": 0.0028,
+    "crop_kc": 0.0023,
+    "hour_sin": 0.0005,
+    "hour_cos": 0.0003
+  },
+  "pump_discharge_rate_mm_hr": 4.5,
+  "rain_skip_threshold_mm": 5.0,
+  "updated_at": "2026-11-19T17:29:33.328281"
+}

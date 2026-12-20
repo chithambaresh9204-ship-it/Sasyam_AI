@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Sasyam AI ML Irrigation Prediction Dataset Record",
+  "description": "Feature and target schema for supervised irrigation trigger classification and water-depth regression.",
+  "type": "object",
+  "required": [
+    "record_id",
+    "field_id",
+    "sensor_id",
+    "timestamp_utc",
+    "soil_moisture_pct",
+    "soil_temp_c",
+    "moisture_delta_6h",
+    "moisture_rolling_24h_mean",
+    "moisture_deficit_pct",
+    "available_water_fraction",
+    "is_interpolated",
+    "sensor_age_minutes",
+    "ambient_temp_c",
+    "ambient_humidity_pct",
+    "wind_speed_kmh",
+    "et0_mm_day",
+    "rain_past_24h_mm",
+    "forecast_rain_24h_mm",
+    "forecast_rain_48h_mm",
+    "forecast_rain_prob_pct",
+    "crop_type",
+    "crop_stage",
+    "crop_kc",
+    "soil_type",
+    "field_capacity_pct",
+    "wilting_point_pct",
+    "area_acres",
+    "hour_sin",
+    "hour_cos",
+    "day_of_year_sin",
+    "day_of_year_cos",
+    "hours_since_last_irrigation",
+    "irrigation_needed",
+    "irrigation_action",
+    "recommended_water_mm",
+    "recommended_pump_duration_min"
+  ],
+  "properties": {
+    "record_id": { "type": "string", "description": "Unique record identifier" },
+    "field_id": { "type": "string", "description": "Registered field plot ID" },
+    "sensor_id": { "type": "string", "description": "IoT sensor hardware node ID" },
+    "timestamp_utc": { "type": "string", "format": "date-time", "description": "Observation timestamp in ISO-8601 UTC" },
+
+    "soil_moisture_pct": { "type": "number", "minimum": 0.0, "maximum": 100.0 },
+    "soil_temp_c": { "type": "number", "minimum": -10.0, "maximum": 65.0 },
+    "moisture_delta_6h": { "type": "number", "minimum": -40.0, "maximum": 40.0 },
+    "moisture_rolling_24h_mean": { "type": "number", "minimum": 0.0, "maximum": 100.0 },
+    "moisture_deficit_pct": { "type": "number", "minimum": -30.0, "maximum": 60.0 },
+    "available_water_fraction": { "type": "number", "minimum": -0.5, "maximum": 2.0 },
+    "is_interpolated": { "type": "integer", "enum": [0, 1] },
+    "sensor_age_minutes": { "type": "number", "minimum": 0.0, "maximum": 1440.0 },
+
+    "ambient_temp_c": { "type": "number", "minimum": -10.0, "maximum": 55.0 },
+    "ambient_humidity_pct": { "type": "number", "minimum": 0.0, "maximum": 100.0 },
+    "wind_speed_kmh": { "type": "number", "minimum": 0.0, "maximum": 120.0 },
+    "et0_mm_day": { "type": "number", "minimum": 0.5, "maximum": 15.0 },
+    "rain_past_24h_mm": { "type": "number", "minimum": 0.0, "maximum": 500.0 },
+    "forecast_rain_24h_mm": { "type": "number", "minimum": 0.0, "maximum": 500.0 },
+    "forecast_rain_48h_mm": { "type": "number", "minimum": 0.0, "maximum": 800.0 },
+    "forecast_rain_prob_pct": { "type": "number", "minimum": 0.0, "maximum": 100.0 },
+
+    "crop_type": {
+      "type": "string",
+      "enum": ["Sugarcane", "Cotton", "Paddy", "Wheat", "Maize", "Groundnut", "Soybean", "Tomato"]
+    },
+    "crop_stage": {
+      "type": "string",
+      "enum": ["Initial", "Development", "Mid-season", "Late-season"]
+    },
+    "crop_kc": { "type": "number", "minimum": 0.2, "maximum": 1.4 },
+    "soil_type": {
+      "type": "string",
+      "enum": ["Sandy", "Sandy Loam", "Loamy", "Clay Loam", "Clay", "Black Soil"]
+    },
+    "field_capacity_pct": { "type": "number", "minimum": 10.0, "maximum": 50.0 },
+    "wilting_point_pct": { "type": "number", "minimum": 2.0, "maximum": 30.0 },
+    "area_acres": { "type": "number", "minimum": 0.01, "maximum": 50000.0 },
+
+    "hour_sin": { "type": "number", "minimum": -1.0, "maximum": 1.0 },
+    "hour_cos": { "type": "number", "minimum": -1.0, "maximum": 1.0 },
+    "day_of_year_sin": { "type": "number", "minimum": -1.0, "maximum": 1.0 },
+    "day_of_year_cos": { "type": "number", "minimum": -1.0, "maximum": 1.0 },
+    "hours_since_last_irrigation": { "type": "number", "minimum": 0.0, "maximum": 1000.0 },
+
+    "irrigation_needed": { "type": "integer", "enum": [0, 1] },
+    "irrigation_action": {
+      "type": "string",
+      "enum": ["SKIP_RAIN", "HOLD_OPTIMAL", "REDUCE_DOSE", "IRRIGATE_FULL"]
+    },
+    "recommended_water_mm": { "type": "number", "minimum": 0.0, "maximum": 80.0 },
+    "recommended_pump_duration_min": { "type": "integer", "minimum": 0, "maximum": 600 }
+  },
+  "additionalProperties": false
+}

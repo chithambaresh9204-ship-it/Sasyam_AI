@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="112" fill="#1F2A22"/>
+  <!-- Diurnal moisture loop & leaf sprout -->
+  <circle cx="256" cy="256" r="180" fill="none" stroke="#4B6350" stroke-width="14" stroke-dasharray="8 16" opacity="0.6"/>
+  <path d="M256 110 C256 110 350 220 350 300 C350 355 308 396 256 396 C204 396 162 355 162 300 C162 220 256 110 256 110 Z" fill="#A9BBA0"/>
+  <path d="M256 210 C270 240 286 280 286 310 C286 332 272 350 256 354" fill="none" stroke="#1F2A22" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="256" cy="360" r="14" fill="#FAF8F5"/>
+</svg>
