@@ -2,7 +2,7 @@
  * Sasyam AI - Unified Database Layer: PostgreSQL & SQLite Dual Engine
  * Supports real PostgreSQL connection with automatic fallback to high-concurrency SQLite.
  */
-import sqlite3 from 'sqlite3';
+import type sqlite3 from 'sqlite3';
 import { Pool, types } from 'pg';
 import path from 'path';
 import fs from 'fs';
@@ -99,7 +99,9 @@ function getSqliteDatabase(): sqlite3.Database {
     fs.mkdirSync(dbDir, { recursive: true });
   }
 
-  const sqliteDb = new sqlite3.Database(dbPath, (err) => {
+  // eslint-disable-next-line @typescript-eslint/no-var-requires
+  const sqlite3Mod = require('sqlite3') as typeof sqlite3;
+  const sqliteDb = new sqlite3Mod.Database(dbPath, (err) => {
     if (err) {
       console.error('[DB] Failed to connect to SQLite:', err.message);
     } else {
@@ -270,7 +272,9 @@ export const db = {
       }
     }
 
-    const connection = new sqlite3.Database(dbPath);
+    // eslint-disable-next-line @typescript-eslint/no-var-requires
+    const sqlite3Mod = require('sqlite3') as typeof sqlite3;
+    const connection = new sqlite3Mod.Database(dbPath);
     const transaction: DatabaseTransaction = {
       get<T = any>(sql: string, params: any[] = []): Promise<T | undefined> {
         return new Promise<T | undefined>((resolve, reject) => {
